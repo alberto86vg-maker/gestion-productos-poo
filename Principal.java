@@ -1,18 +1,31 @@
+import java.util.ArrayList;
+import java.util.List;
+
+// Clase principal para probar el polimorfismo en el sistema de gestión de inventarios
 public class Principal {
     public static void main(String[] args) {
-        System.out.println("=== PRUEBA DE HERENCIA EN JAVA ===");
+        // Lista polimórfica de tipo Producto que almacena distintos tipos de objetos derivados
+        List<Producto> inventario = new ArrayList<>();
 
-        // 1. Instanciación de un objeto de la subclase ProductoElectronico
-        ProductoElectronico laptop = new ProductoElectronico("Laptop Gamer", 18500.0, 5, 12);
+        ProductoElectronico laptop = new ProductoElectronico("Laptop Gamer", 15000.0, 4, 12);
+        Alimento leche = new Alimento("Leche Entera 1L", 28.0, 20, 3);
+        Ropa chamarra = new Ropa("Chamarra Invierno", 950.0, 8, "M");
 
-        // 2. Probando el método heredado y sobrescrito
-        laptop.mostrarDetalles();
+        // Aplicamos descuentos usando la referencia de la interfaz Descontable
+        Descontable prodDescontable1 = laptop;
+        Descontable prodDescontable2 = chamarra;
+        prodDescontable1.aplicarDescuento(10);
+        prodDescontable2.aplicarDescuento(15);
 
-        System.out.println("\n--- APLICANDO MÉTODO EXCLUSIVO ---");
-        // 3. Probando el método único de la subclase
-        laptop.aplicarDescuentoEspecial();
-        
-        System.out.println("\nMostrando detalles actualizados:");
-        laptop.mostrarDetalles();
+        inventario.add(laptop);
+        inventario.add(leche);
+        inventario.add(chamarra);
+
+        System.out.println("\n=== REPORTE POLIMÓRFICO DE INVENTARIO ===");
+        // Cada objeto ejecuta su propia versión de calcularPrecioFinal() dentro de mostrarResumen()
+        for (Producto p : inventario) {
+            p.mostrarResumen();
+            System.out.println("----------------------------------------");
+        }
     }
 }

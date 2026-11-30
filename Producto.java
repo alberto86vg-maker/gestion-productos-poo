@@ -1,25 +1,27 @@
-public class Producto {
-    // Atributos base protegidos para que las subclases puedan acceder a ellos
+// Clase abstracta base: no puede instanciarse directamente, sirve como plantilla común
+public abstract class Producto {
+    // Atributos protegidos para que las subclases puedan acceder a ellos directamente
     protected String nombre;
     protected double precio;
     protected int stock;
 
-    // Constructor de la clase base
+    // Constructor común para inicializar los datos básicos de cualquier producto
     public Producto(String nombre, double precio, int stock) {
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
     }
 
-    // Método general que será heredado (y posteriormente sobrescrito)
-    public void mostrarDetalles() {
-        System.out.println("--- INFORMACIÓN DEL PRODUCTO ---");
-        System.out.println("Nombre: " + nombre);
-        System.out.println("Precio: $" + precio);
-        System.out.println("Stock disponible: " + stock + " unidades");
+    // Método abstracto: cada subclase debe implementar su propia regla de precio final
+    public abstract double calcularPrecioFinal();
+
+    // Método concreto que aprovecha el polimorfismo al invocar calcularPrecioFinal() según el objeto real
+    public void mostrarResumen() {
+        System.out.println("Producto: " + nombre + " | Stock: " + stock + " | Precio base: $" + precio);
+        System.out.println("Precio final calculado: $" + calcularPrecioFinal());
     }
 
-    // Getters y Setters básicos
-    public String getNombre() { return nombre; }
-    public double getPrecio() { return precio; }
+    public String getNombre() {
+        return nombre;
+    }
 }
